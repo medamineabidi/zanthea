@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/icon.png" width="120" alt="Zanthea Logo">
+  <img src="src-tauri/icons/Z.png" width="120" alt="Zanthea Logo">
 </p>
 
 <h1 align="center">Zanthea</h1>
