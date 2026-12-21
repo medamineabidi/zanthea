@@ -1,0 +1,66 @@
+# Logs
+logs
+*.log
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment files
+.env
+.env.development
+.env.test
+.env.production
+.env.local
+
+# Backend credentials & packaged sidecar env resource (contain secrets)
+backend/.env
+backend/backend/.env
+src-tauri/binaries/*.env
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local SQLite databases and auxiliary files
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Tauri generated and build artifacts
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/backend-*
+src-tauri/binaries/data/
+
+# IDE metadata
+.idea/
+
+# Vite cache
+.vite/
+
+# Test and coverage artifacts
+coverage/
+playwright-report/
+test-results/
+
+
+# Local target output
+target/
+
+# Encrypted local configuration (generated, may contain credentials)
+src-tauri/binaries/backend.enc

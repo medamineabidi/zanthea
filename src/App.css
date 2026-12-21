@@ -1,0 +1,1022 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/Geist-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./assets/fonts/GeistMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./assets/fonts/GeistMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Zanthea Didot';
+  src: url('./assets/fonts/BodoniModa-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-ui: 'Geist', sans-serif;
+  --font-data: 'Geist Mono', monospace;
+  --font-display: 'Zanthea Didot', serif;
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-data {
+  font-family: var(--font-data);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Redefine the existing font-mono utility to use the UI font instead of system monospace.
+   Data elements should use the explicit .font-data class. */
+.font-mono {
+  font-family: var(--font-ui);
+}
+
+.font-data {
+  font-family: var(--font-data);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes typingIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes bubbleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes typingPulse {
+  0%, 100% {
+    transform: scale(0.7);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.zanthea-filter-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9999px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: #a1a1aa;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+
+.zanthea-filter-pill:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #e4e4e7;
+}
+
+.zanthea-filter-pill.is-active {
+  background: rgba(171, 138, 93, 0.14);
+  border-color: rgba(171, 138, 93, 0.4);
+  color: #AB8A5D;
+  font-weight: 600;
+}
+
+/* Sliding highlight that glides between pills instead of popping */
+.zanthea-filter-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 0;
+  background: rgba(171, 138, 93, 0.14);
+  border-radius: 9999px;
+  transition: left 320ms cubic-bezier(0.22, 1, 0.36, 1), width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Content crossfade + slight rise when switching category or view mode */
+@keyframes categorySwitchIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zanthea-content-transition {
+  animation: categorySwitchIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes notificationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes notificationExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(3px) scale(0.99);
+  }
+}
+
+.notification-enter {
+  animation: notificationEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.notification-exit {
+  animation: notificationExit 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zanthea-filter-indicator {
+    transition: none;
+  }
+  .zanthea-content-transition {
+    animation: none;
+  }
+  .notification-enter,
+  .notification-exit {
+    animation: none;
+  }
+}
+
+/* Headline ticker — gold pulse label, still scrolling */
+.zanthea-ticker-compact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(5, 5, 5, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 9px 16px;
+}
+
+.zanthea-ticker-pulse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #AB8A5D;
+}
+
+.zanthea-ticker-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #AB8A5D;
+  box-shadow: 0 0 6px #AB8A5D;
+  animation: zantheaTickerPulse 1.8s ease-in-out infinite;
+}
+
+.zanthea-ticker-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.zanthea-ticker-strip {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.zanthea-ticker-track {
+  display: inline-flex;
+  gap: 28px;
+  white-space: nowrap;
+  animation: zantheaTickerScroll 22s linear infinite;
+  will-change: transform;
+}
+
+.zanthea-ticker-strip:hover .zanthea-ticker-track {
+  animation-play-state: paused;
+}
+
+.zanthea-ticker-item {
+  font-family: var(--font-data);
+  font-size: 11px;
+}
+
+@keyframes zantheaTickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes zantheaTickerPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zanthea-ticker-track {
+    animation: none;
+  }
+  .zanthea-ticker-pulse-dot {
+    animation: none;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes assetDetailEnter {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes assetDetailExit {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+@keyframes transactionRowOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes userMessageIn {
+  0% {
+    opacity: 0;
+    transform: translateX(20px) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes messageIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Search shell: absolutely positioned + transform/top driven so the move
+   from centered -> top is a single GPU-composited animation, no reflow jank */
+.zanthea-search-shell {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  transform: translate3d(-50%, -50%, 0);
+  transition:
+          top 700ms cubic-bezier(0.16, 1, 0.3, 1),
+          transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: top, transform;
+}
+
+.zanthea-search-shell.is-active {
+  top: 8vh;
+  transform: translate3d(-50%, 0, 0);
+}
+
+/* Subtle glow on focus, no JS required */
+.zanthea-search-pill {
+  transition:
+          border-color 300ms ease,
+          background-color 300ms ease,
+          box-shadow 300ms ease;
+}
+
+.zanthea-search-pill:focus-within {
+  border-color: rgba(171, 138, 93, 0.55);
+  box-shadow:
+          0 0 0 4px rgba(171, 138, 93, 0.1),
+          0 8px 30px -8px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes searchResultIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes resultsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.zanthea-results-surface {
+  transform-origin: top center;
+  animation: resultsFadeIn 550ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-slide-in {
+  animation: fadeSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.asset-row {
+  transition: opacity 220ms ease, transform 220ms ease, max-height 220ms ease, margin 220ms ease, padding 220ms ease, background-color 150ms ease, border-color 150ms ease;
+  max-height: 80px;
+  overflow: hidden;
+}
+
+.removing {
+  opacity: 0 !important;
+  transform: translateX(24px) scale(0.96) !important;
+  max-height: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-slide-in {
+    animation: none;
+  }
+  .asset-row {
+    transition: none;
+  }
+  .removing {
+    opacity: 0 !important;
+    transform: none !important;
+    max-height: 0 !important;
+  }
+}
+
+/* Quick Search — smooth height expansion/collapse */
+.zanthea-quick-search-expansion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+          grid-template-rows 420ms cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 220ms ease;
+}
+
+.zanthea-quick-search-expansion.is-expanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.zanthea-quick-search-expansion-inner {
+  min-height: 0;
+  overflow: hidden;
+  transform: translateY(-8px);
+  opacity: 0;
+  transition:
+          transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+          opacity 220ms ease;
+}
+
+.zanthea-quick-search-expansion.is-expanded
+.zanthea-quick-search-expansion-inner {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdownOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+}
+
+@keyframes dropdownItemIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.zanthea-context-dropdown {
+  transform-origin: top right;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.zanthea-context-dropdown-enter {
+  animation: dropdownIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zanthea-context-dropdown-exit {
+  animation: dropdownOut 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  pointer-events: none;
+}
+
+.zanthea-context-item {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.zanthea-context-item:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.zanthea-context-item-active {
+  pointer-events: none;
+}
+
+.zanthea-tooltip-enter {
+  animation: tooltipIn 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) translateY(0);
+  }
+}
+
+@keyframes assetDetailIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zanthea-search-shell {
+    transition: none;
+  }
+  .zanthea-results-surface {
+    animation: none;
+  }
+  .zanthea-context-dropdown {
+    animation: none;
+  }
+  .zanthea-asset-detail {
+    animation: none;
+  }
+}
+
+@keyframes watchlistBreathe {
+  0%, 100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes livePulse {
+  0%, 55% {
+    opacity: 0;
+  }
+  57%, 93% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes zanthea-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateY(-12px); }
+  to { transform: rotate(360deg) translateY(-12px); }
+}
+
+/* Watchlist card hover: rise + draw */
+.watchlist-energy-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.watchlist-energy-wave::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 75%;
+  background: linear-gradient(
+          to top,
+          color-mix(in srgb, var(--accent, #AB8A5D) 28%, transparent),
+          transparent
+  );
+  opacity: 0;
+  transform: translateY(25%);
+  transition:
+          opacity 0.5s ease,
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.watchlist-card-container:hover .watchlist-energy-wave {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #AB8A5D) 40%, transparent);
+}
+
+.watchlist-card-container:hover .watchlist-energy-wave::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sparkline wipes in left to right each time you hover */
+.watchlist-card-container:hover .watchlist-sparkline {
+  animation: sparklineDraw 900ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes sparklineDraw {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchlist-energy-wave,
+  .watchlist-energy-wave::before {
+    transition: none;
+  }
+  .watchlist-energy-wave::before {
+    transform: none;
+  }
+  .watchlist-card-container:hover .watchlist-sparkline {
+    animation: none;
+  }
+}
+
+.watchlist-energy-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.watchlist-card-container:hover .watchlist-energy-wave,
+.group:hover .watchlist-energy-wave {
+  opacity: 1;
+}
+
+.watchlist-energy-wave::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  background: linear-gradient(to top, var(--accent, #AB8A5D) 0%, transparent 85%);
+  animation: watchlistBreathe 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watchlist-energy-wave {
+    transition: none;
+    opacity: 0;
+  }
+  .watchlist-energy-wave::before {
+    animation: none;
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--zanthea-void);
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    background: var(--zanthea-void);
+    color: #f4f4f5;
+    font-family: var(--font-ui);
+  }
+
+  #root {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* Zanthea Global Environment */
+  :root {
+    --zanthea-void: #050505;
+    --zanthea-glass-border: rgba(255, 255, 255, 0.05);
+    --zanthea-glass-bg: rgba(5, 5, 5, 0.45);
+    --zanthea-glass-blur: 24px;
+    --zanthea-data-bg: rgba(5, 5, 5, 0.50);
+    --zanthea-data-blur: 12px;
+    --zanthea-ambient: radial-gradient(circle at 10% 0%, rgba(120, 140, 130, 0.18) 0%, rgba(120, 140, 130, 0.08) 20%, transparent 65%);
+  }
+
+
+  .zanthea-environment {
+    position: relative;
+    background-color: var(--zanthea-void);
+  }
+
+  .zanthea-environment::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--zanthea-ambient);
+    filter: blur(60px);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .zanthea-environment > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .zanthea-structural-glass {
+    background: var(--zanthea-glass-bg);
+    backdrop-filter: blur(var(--zanthea-glass-blur));
+    -webkit-backdrop-filter: blur(var(--zanthea-glass-blur));
+    border-color: var(--zanthea-glass-border);
+  }
+
+  .zanthea-data-surface {
+    background: var(--zanthea-data-bg);
+    backdrop-filter: blur(var(--zanthea-data-blur));
+    -webkit-backdrop-filter: blur(var(--zanthea-data-blur));
+    border-color: var(--zanthea-glass-border);
+  }
+
+  .zanthea-modal-surface {
+    background: rgba(11, 13, 12, 0.82);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .zanthea-backdrop {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  /* —————————————————————————————— Scrollbar —————————————————————————————— */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(113, 113, 122, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.2);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.4);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.zanthea-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(113, 113, 122, 0.25) transparent;
+}
+
+.zanthea-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.zanthea-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.zanthea-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 9999px;
+}
+
+.zanthea-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.45);
+}
+
+.zanthea-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@keyframes searchHintIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.zanthea-search-hint {
+  animation: searchHintIn 200ms ease-out both;
+}
+
+.ledger-row:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.zanthea-stat-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: rgba(5, 5, 5, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+
+.zanthea-stat-chip-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #71717a;
+}
+
+.zanthea-stat-chip-value {
+  font-family: var(--font-data);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.zanthea-standing-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+
+.zanthea-standing-top {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.zanthea-standing-worst {
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.1);
+}
+
+  /* Custom overlay scrollbar (OverlayScroll only) */
+  .zs-wrap { position: relative; overflow: hidden; }
+  .zs-scroller {
+    height: 100%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  .zs-scroller::-webkit-scrollbar { display: none; }
+  .zs-track {
+    position: absolute; top: 4px; bottom: 4px; right: 0;
+    width: 16px; touch-action: none;
+  }
+  .zs-thumb {
+    position: absolute; top: 0; right: 4px; width: 6px;
+    border-radius: 9999px;
+    background: rgba(113, 113, 122, 0.2);
+    transition:
+      width 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 0.2s;
+  }
+  .zs-track:hover .zs-thumb    { width: 10px; background: rgba(161, 161, 170, 0.4); }
+  .zs-track.zs-drag .zs-thumb { width: 10px; background: rgba(255, 255, 255, 0.38); }
+  @media (prefers-reduced-motion: reduce) {
+    .zs-thumb { transition: none; }
+  }
