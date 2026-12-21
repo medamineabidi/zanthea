@@ -1,4 +1,19 @@
-# Zanthea
+<p align="center">
+  <img src="src-tauri/icons/icon.png" width="120" alt="Zanthea Logo">
+</p>
+
+<h1 align="center">Zanthea</h1>
+
+<p align="center">
+  A local-first desktop investment portfolio tracker.
+  Your portfolio, your data, your machine.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/License-MIT-blue.svg">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6">
+  <img src="https://img.shields.io/badge/Status-v0.1.0-green">
+</p>
 
 Zanthea is a local-first desktop portfolio tracker. It combines a React and TypeScript frontend, a Tauri desktop shell, and a separate Rust backend to track holdings, transactions, market data, and portfolio history on the user's machine.
 
