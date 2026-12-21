@@ -19,6 +19,9 @@ Zanthea is a local-first desktop portfolio tracker. It combines a React and Type
 
 The frontend and backend are separate repositories. The desktop application launches the Rust backend as a Tauri sidecar and communicates with it over a local HTTP API.
 
+## Live demo
+https://github.com/user-attachments/assets/9e2078b1-d43d-48bf-b61f-fb2dc8991252
+
 ## Key features
 
 - Portfolio dashboard with holdings, allocation, and performance summaries
