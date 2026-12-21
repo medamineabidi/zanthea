@@ -62,6 +62,22 @@ At runtime:
 3. The frontend calls the backend through the configured local API URL.
 4. SQLite data, configuration, cache files, and backups are stored under the application data directory.
 
+## Releases
+
+Download the latest version of Zanthea for Windows from the [GitHub Releases](https://github.com/medamineabidi/zanthea/releases) page.
+
+Available installers:
+- **MSI:** Windows Installer package.
+- **NSIS:** Windows executable installer.
+
+Each release includes version information, release notes, and installation files.
+
+## Backend Repository
+
+The Rust backend is maintained separately:
+
+[Zanthea Backend](https://github.com/medamineabidi/zanthea-backend)
+
 ## Prerequisites
 
 - Node.js and npm
